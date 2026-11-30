@@ -26,10 +26,10 @@ if (document.fonts) {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>Sketchboard — a hand-drawn whiteboard (Excalidraw clone)</title>
+<title>Sketchboard 6 — SQLite Workspace</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22%236965db%22/%3E%3Cpath%20d%3D%22M13%2047c7-2%2013-1%2019%201s12%202%2019-1%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M41%2011l9%209-20%2020-11%203%203-11z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M37%2015l9%209%22%20stroke%3D%22%236965db%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M22%2033l6%206%22%20stroke%3D%22%236965db%22%20stroke-width%3D%222.5%22/%3E%3C/svg%3E" />
 <meta name="theme-color" content="#6965db" />
-<meta name="description" content="Sketchboard: a hand-drawn style whiteboard inspired by Excalidraw." />
+<meta name="description" content="Sketchboard 6: SQLite-backed hand-drawn whiteboard workspace inspired by Excalidraw." />
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Kalam&family=Patrick+Hand&family=Indie+Flower&family=Architects+Daughter&family=Gochi+Hand&family=Shadows+Into+Light&family=Gloria+Hallelujah&family=Permanent+Marker&family=Comic+Neue:wght@400;700&family=Nanum+Pen+Script&family=Reenie+Beanie&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -170,6 +170,37 @@ if (document.fonts) {
   .about .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .about .brand img { width: 44px; height: 44px; }
   .about .muted { color: var(--ui-muted); font-size: 12.5px; }
+
+  /* Sketchboard 6 workspace / SQLite */
+  #wsBtn { position:fixed; top:14px; left:66px; z-index:20; height:40px; padding:0 12px; border:0; display:flex; align-items:center; gap:7px; cursor:pointer; font-weight:700; }
+  #wsBtn svg { width:16px; height:16px; }
+  #dbBadge { position:fixed; bottom:16px; right:64px; z-index:20; height:38px; padding:0 11px; border:0; display:flex; align-items:center; gap:6px; font-size:11px; color:var(--ui-muted); }
+  #dbBadge svg { width:14px; height:14px; }
+  .workspace-modal { width:min(1040px,95vw); height:min(760px,90vh); overflow:hidden; padding:0; display:flex; flex-direction:column; }
+  .ws-head { padding:18px 20px 12px; border-bottom:1px solid var(--ui-border); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .ws-head h2 { margin:0 auto 0 0; }
+  .ws-search { min-width:250px; flex:1; max-width:430px; border:1px solid var(--ui-border); border-radius:8px; padding:9px 11px; background:var(--ui-hover); color:var(--ui-fg); font:inherit; }
+  .ws-tabs { display:flex; gap:4px; padding:8px 20px; border-bottom:1px solid var(--ui-border); }
+  .ws-tab { border:0; padding:7px 12px; border-radius:7px; background:transparent; cursor:pointer; }
+  .ws-tab.active { background:var(--accent-soft); color:var(--accent); font-weight:700; }
+  .ws-body { padding:16px 20px 22px; overflow:auto; flex:1; }
+  .ws-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+  .ws-card { border:1px solid var(--ui-border); border-radius:10px; padding:12px; background:var(--ui-bg); cursor:pointer; min-height:115px; position:relative; }
+  .ws-card:hover { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .ws-card h3 { margin:2px 30px 5px 0; font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ws-card p { color:var(--ui-muted); margin:3px 0; font-size:11px; }
+  .ws-card .star { position:absolute; top:7px; right:7px; }
+  .ws-card .tags { display:flex; gap:4px; flex-wrap:wrap; margin-top:8px; }
+  .tag { border-radius:999px; padding:2px 7px; background:var(--ui-hover); font-size:10px; color:var(--ui-muted); }
+  .ws-row { display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--ui-border); padding:9px 2px; }
+  .ws-row .grow { flex:1; min-width:0; }
+  .ws-row strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ws-empty { color:var(--ui-muted); text-align:center; padding:55px 10px; }
+  .ws-form { display:grid; grid-template-columns:130px 1fr; gap:10px; max-width:650px; align-items:center; }
+  .ws-form input, .ws-form select, .ws-form textarea { border:1px solid var(--ui-border); background:var(--ui-hover); color:var(--ui-fg); border-radius:7px; padding:8px; font:inherit; }
+  .ws-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:15px; }
+  .danger { background:#e03131!important; color:white!important; }
+
 </style>
 </head>
 <body>
@@ -178,14 +209,19 @@ if (document.fonts) {
 <div id="welcome">
   <div>
     <h1>Sketchboard</h1>
-    <p>All your data is saved locally in your browser.</p>
+    <p>SQLite-backed workspace · drawings, libraries, assets and recovery stay local in your browser.</p>
     <div class="hints">Pick a tool &amp; start drawing! · Double-click a shape or arrow to add text · Press ? for help</div>
     <div class="credit">Inspired by <a href="https://github.com/excalidraw/excalidraw" target="_blank" rel="noopener">Excalidraw</a> · <a href="#" data-action="about">Credits</a></div>
   </div>
 </div>
 
 <button id="menuBtn" class="tool island" title="Menu"><i data-lucide="menu"></i></button>
+<button id="wsBtn" class="island" data-action="workspace" title="Workspace / drawings"><i data-lucide="database"></i><span id="wsTitle">Untitled</span></button>
 <div id="menu" class="island">
+  <button class="menu-item" data-action="workspace"><i data-lucide="database"></i>Workspace</button>
+  <button class="menu-item" data-action="newDrawing"><i data-lucide="file-plus-2"></i>New drawing</button>
+  <button class="menu-item" data-action="snapshots"><i data-lucide="history"></i>Version history</button>
+  <div class="menu-sep"></div>
   <button class="menu-item" data-action="open"><i data-lucide="folder-open"></i>Open<span class="sc">Ctrl+O</span></button>
   <button class="menu-item" data-action="save"><i data-lucide="download"></i>Save to file<span class="sc">Ctrl+S</span></button>
   <button class="menu-item" data-action="export"><i data-lucide="image"></i>Export image…<span class="sc">Ctrl+Shift+E</span></button>
@@ -231,6 +267,7 @@ if (document.fonts) {
     <button class="tool" id="redoBtn" data-action="redo" title="Redo (Ctrl Shift Z)"><i data-lucide="redo-2"></i></button>
   </div>
 </div>
+<button id="dbBadge" class="island" data-action="workspace" title="Persistent workspace"><i data-lucide="database"></i><span id="dbStatus">Starting…</span></button>
 <button id="helpBtn" class="tool island" data-action="help" title="Help (?)"><i data-lucide="help-circle"></i></button>
 
 <div class="backdrop" id="exportModal">
@@ -305,7 +342,7 @@ if (document.fonts) {
 <div class="backdrop" id="aboutModal">
   <div class="modal island about">
     <button class="tool close-x" data-close><i data-lucide="x"></i></button>
-    <div class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22%236965db%22/%3E%3Cpath%20d%3D%22M13%2047c7-2%2013-1%2019%201s12%202%2019-1%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M41%2011l9%209-20%2020-11%203%203-11z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M37%2015l9%209%22%20stroke%3D%22%236965db%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M22%2033l6%206%22%20stroke%3D%22%236965db%22%20stroke-width%3D%222.5%22/%3E%3C/svg%3E" alt="" /><div><h2 style="margin:0">Sketchboard</h2><div class="muted">A hand-drawn whiteboard in a single HTML file</div></div></div>
+    <div class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22%236965db%22/%3E%3Cpath%20d%3D%22M13%2047c7-2%2013-1%2019%201s12%202%2019-1%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M41%2011l9%209-20%2020-11%203%203-11z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M37%2015l9%209%22%20stroke%3D%22%236965db%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M22%2033l6%206%22%20stroke%3D%22%236965db%22%20stroke-width%3D%222.5%22/%3E%3C/svg%3E" alt="" /><div><h2 style="margin:0">Sketchboard</h2><div class="muted">SQLite-backed hand-drawn whiteboard workspace</div></div></div>
     <p>Sketchboard is an unofficial clone built as a tribute to <a href="https://excalidraw.com" target="_blank" rel="noopener">Excalidraw</a>, the open-source virtual whiteboard for sketching hand-drawn-like diagrams. Its look and feel, keyboard shortcuts, element model and <code>.excalidraw</code> / <code>.excalidrawlib</code> file formats follow Excalidraw so your drawings can move between the two.</p>
     <p><b>Huge thanks to the Excalidraw team and contributors.</b> If you like this, please use and support the original: <a href="https://github.com/excalidraw/excalidraw" target="_blank" rel="noopener">github.com/excalidraw/excalidraw</a>.</p>
     <b>Credits &amp; licences</b>
@@ -317,10 +354,29 @@ if (document.fonts) {
       <li><a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> — icons (ISC)</li>
       <li><a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a> — Caveat, Kalam, Patrick Hand, Indie Flower, Architects Daughter, Gochi Hand, Shadows Into Light, Gloria Hallelujah, Permanent Marker, Comic Neue, Nanum Pen Script, Reenie Beanie &amp; Nunito (see each font's licence on Google Fonts)</li>
     </ul>
+    <p><b>Sketchboard 6 persistence:</b> drawings, projects, recovery snapshots, libraries and image assets are stored in an in-browser SQLite database via sql.js. Use Workspace → Backup to export the database before clearing browser site data.</p>
     <p class="muted">Sketchboard is not affiliated with, endorsed by, or sponsored by the Excalidraw project. “Excalidraw” is used here only to give credit.</p>
   </div>
 </div>
 
+<div class="backdrop" id="workspaceModal">
+  <div class="modal island workspace-modal">
+    <div class="ws-head">
+      <h2>Sketchboard Workspace</h2>
+      <input id="wsSearch" class="ws-search" placeholder="Search drawings, text, tags…" />
+      <button class="btn" data-action="newDrawing"><i data-lucide="plus"></i>New</button>
+      <button class="tool" data-close><i data-lucide="x"></i></button>
+    </div>
+    <div class="ws-tabs">
+      <button class="ws-tab active" data-wstab="drawings">Drawings</button>
+      <button class="ws-tab" data-wstab="projects">Projects</button>
+      <button class="ws-tab" data-wstab="history">History</button>
+      <button class="ws-tab" data-wstab="backup">Backup</button>
+    </div>
+    <div id="workspaceBody" class="ws-body"></div>
+  </div>
+</div>
+<input type="file" id="dbBackupInput" accept=".json,.sketchboard-backup" hidden />
 <input type="file" id="fileInput" accept=".excalidraw,.json,.excalidrawlib,application/json" hidden />
 <input type="file" id="imageInput" accept="image/*" hidden />
 <input type="file" id="libInput" accept=".excalidrawlib,.json" hidden />
@@ -329,6 +385,10 @@ if (document.fonts) {
 <script type="module">
 import rough from 'https://esm.sh/roughjs@4.6.6';
 import { getStroke } from 'https://esm.sh/perfect-freehand@1.2.2';
+
+const SB_VERSION = 6;
+const DB_KEY = 'sketchboard-sqlite-v6';
+const CURRENT_DRAWING_KEY = 'sketchboard-current-drawing-v6';
 
 /* ============================================================
    Constants
@@ -635,6 +695,10 @@ const state = {
   smartGuides: true,
   guideLines: [],
   ctxPoint: null,
+  drawingId: null,
+  drawingTitle: 'Untitled',
+  projectId: null,
+  tags: [],
 };
 let action = null;
 let lastPointer = { x: 0, y: 0 };
@@ -2074,49 +2138,163 @@ function undo() { if (history.index > 0) { history.index--; restoreHistory(); } 
 function redo() { if (history.index < history.stack.length - 1) { history.index++; restoreHistory(); } }
 const sceneState = () => ({ elements: JSON.parse(snapshot()), style: state.style, view: state.view, theme: state.theme, grid: state.grid, smartGuides: state.smartGuides });
 let persistTimer = 0;
+let snapshotTimer = 0;
+let storageReady = false;
+let dbLastSnapshotAt = 0;
+let dbLastSnapshotHash = '';
+let SQL = null;
+let sqlDb = null;
+
+const bytesToB64 = (u8) => { let out = ''; const step = 0x8000; for (let i=0;i<u8.length;i+=step) out += String.fromCharCode(...u8.subarray(i,i+step)); return btoa(out); };
+const b64ToBytes = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; };
+const dbNow = () => Date.now();
+const dbId = (p='id') => `${p}_${crypto.randomUUID ? crypto.randomUUID() : uid()}`;
+const dbRows = (sql, params=[]) => { const st=sqlDb.prepare(sql); st.bind(params); const out=[]; while(st.step()) out.push(st.getAsObject()); st.free(); return out; };
+const dbOne = (sql, params=[]) => dbRows(sql,params)[0] || null;
+const dbRun = (sql, params=[]) => sqlDb.run(sql,params);
+
+async function persistSqliteFile() {
+  if (!sqlDb) return;
+  try { localStorage.setItem(DB_KEY, bytesToB64(sqlDb.export())); $('#dbStatus').textContent = 'SQLite · saved'; }
+  catch (e) { console.warn('SQLite persistence failed',e); $('#dbStatus').textContent = 'SQLite · storage full'; }
+}
+function extractSceneText(els) {
+  return els.map((e) => e.type==='text' ? (e.originalText || e.text || '') : e.type==='frame' ? (e.name || '') : '').filter(Boolean).join(' ');
+}
+function currentSceneRecord() {
+  return {
+    id: state.drawingId,
+    title: state.drawingTitle || 'Untitled',
+    project_id: state.projectId || null,
+    scene_json: JSON.stringify(sceneState()),
+    text_content: extractSceneText(state.elements),
+    tags_json: JSON.stringify(state.tags || []),
+    updated_at: dbNow(),
+  };
+}
+function migrateSchema() {
+  sqlDb.run(`
+    PRAGMA foreign_keys=ON;
+    CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT DEFAULT '', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS drawings(
+      id TEXT PRIMARY KEY, project_id TEXT, title TEXT NOT NULL DEFAULT 'Untitled', scene_json TEXT NOT NULL,
+      text_content TEXT DEFAULT '', tags_json TEXT DEFAULT '[]', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
+      last_opened_at INTEGER, is_favorite INTEGER NOT NULL DEFAULT 0, is_archived INTEGER NOT NULL DEFAULT 0,
+      FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE SET NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_drawings_updated ON drawings(updated_at DESC);
+    CREATE TABLE IF NOT EXISTS snapshots(id INTEGER PRIMARY KEY AUTOINCREMENT, drawing_id TEXT NOT NULL, scene_json TEXT NOT NULL, reason TEXT, created_at INTEGER NOT NULL, FOREIGN KEY(drawing_id) REFERENCES drawings(id) ON DELETE CASCADE);
+    CREATE INDEX IF NOT EXISTS idx_snapshots_drawing ON snapshots(drawing_id, created_at DESC);
+    CREATE TABLE IF NOT EXISTS library_items(id TEXT PRIMARY KEY, name TEXT DEFAULT '', category TEXT DEFAULT '', item_json TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, usage_count INTEGER NOT NULL DEFAULT 0, is_favorite INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS assets(id TEXT PRIMARY KEY, mime_type TEXT, data_url TEXT NOT NULL, created_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    INSERT OR REPLACE INTO meta(key,value) VALUES('schema_version','6');
+  `);
+}
+async function initStorage() {
+  try {
+    $('#dbStatus').textContent = 'SQLite · loading';
+    const mod = await import('https://esm.sh/sql.js@1.13.0');
+    const init = mod.default || mod.initSqlJs || mod;
+    SQL = await init({ locateFile: (f) => `https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/${f}` });
+    const raw = localStorage.getItem(DB_KEY);
+    sqlDb = raw ? new SQL.Database(b64ToBytes(raw)) : new SQL.Database();
+    migrateSchema();
+    await migrateLegacyStorage();
+    await loadAssetsFromDb();
+    let current = localStorage.getItem(CURRENT_DRAWING_KEY);
+    if (!current || !dbOne('SELECT id FROM drawings WHERE id=?',[current])) current = dbOne('SELECT id FROM drawings WHERE is_archived=0 ORDER BY last_opened_at DESC, updated_at DESC LIMIT 1')?.id;
+    if (current) await openDbDrawing(current, false);
+    else await createDbDrawing('Untitled', false);
+    loadLibrary();
+    storageReady = true;
+    $('#dbStatus').textContent = 'SQLite · ready';
+    await persistSqliteFile();
+  } catch (e) {
+    console.error('SQLite startup failed',e);
+    $('#dbStatus').textContent = 'Storage fallback';
+    loadLocalFallback(); loadLibraryFallback();
+    cleanup(); syncDerived(); history.stack=[snapshot()]; history.index=0; updateFooter(); renderProps(); requestRender();
+    toast('SQLite could not start. Using legacy local storage. Check browser console/network if you need workspace mode.');
+  }
+}
+async function migrateLegacyStorage() {
+  const done = dbOne("SELECT value FROM meta WHERE key='legacy_migrated'");
+  if (done) return;
+  const old = localStorage.getItem(STORAGE_KEY);
+  if (old) {
+    try {
+      const now=dbNow(), id=dbId('drawing'), d=JSON.parse(old);
+      dbRun('INSERT INTO drawings(id,title,scene_json,text_content,tags_json,created_at,updated_at,last_opened_at) VALUES(?,?,?,?,?,?,?,?)', [id,'Migrated drawing',JSON.stringify(d),extractSceneText(d.elements||[]),'[]',now,now,now]);
+      localStorage.setItem(CURRENT_DRAWING_KEY,id);
+    } catch(e) { console.warn('Legacy drawing migration failed',e); }
+  }
+  const lib = localStorage.getItem(LIB_KEY);
+  if (lib) try { for (const item of JSON.parse(lib)) upsertLibraryRow(item); } catch(e) { console.warn('Library migration failed',e); }
+  dbRun("INSERT OR REPLACE INTO meta(key,value) VALUES('legacy_migrated','1')");
+}
+function loadSceneState(d) {
+  state.elements = importElements(d.elements || []);
+  Object.assign(state.style,d.style||{});
+  if(d.view) state.view=d.view;
+  state.grid=!!d.grid; state.smartGuides=d.smartGuides??true;
+  setTheme(d.theme||'light');
+  state.selected.clear(); shapeCache.clear(); cleanup(); syncDerived();
+  history.stack=[snapshot()]; history.index=0; updateFooter(); updateMenuStates(); renderProps(); requestRender();
+}
+async function openDbDrawing(id, showToast=true) {
+  await flushCurrentDrawing(false);
+  const r=dbOne('SELECT * FROM drawings WHERE id=?',[id]); if(!r) return;
+  state.drawingId=r.id; state.drawingTitle=r.title; state.projectId=r.project_id||null;
+  try { state.tags=JSON.parse(r.tags_json||'[]'); } catch { state.tags=[]; }
+  loadSceneState(JSON.parse(r.scene_json));
+  dbRun('UPDATE drawings SET last_opened_at=? WHERE id=?',[dbNow(),id]); localStorage.setItem(CURRENT_DRAWING_KEY,id);
+  $('#wsTitle').textContent=state.drawingTitle; document.title=`${state.drawingTitle} · Sketchboard 6`;
+  await persistSqliteFile(); if(showToast) toast(`Opened ${state.drawingTitle}`);
+}
+async function createDbDrawing(title='Untitled', open=true) {
+  if(open) await flushCurrentDrawing(false);
+  const id=dbId('drawing'), now=dbNow();
+  const blank={elements:[],style:{...state.style},view:{x:0,y:0,zoom:1},theme:state.theme,grid:false,smartGuides:true};
+  dbRun('INSERT INTO drawings(id,title,scene_json,text_content,tags_json,created_at,updated_at,last_opened_at) VALUES(?,?,?,?,?,?,?,?)',[id,title,JSON.stringify(blank),'','[]',now,now,now]);
+  await persistSqliteFile();
+  if(open) await openDbDrawing(id,false); else { state.drawingId=id; state.drawingTitle=title; state.projectId=null; state.tags=[]; loadSceneState(blank); localStorage.setItem(CURRENT_DRAWING_KEY,id); $('#wsTitle').textContent=title; }
+  return id;
+}
+async function flushCurrentDrawing(makeSnapshot=false, reason='autosave') {
+  if(!sqlDb || !state.drawingId) return;
+  const r=currentSceneRecord();
+  dbRun('UPDATE drawings SET title=?,project_id=?,scene_json=?,text_content=?,tags_json=?,updated_at=? WHERE id=?',[r.title,r.project_id,r.scene_json,r.text_content,r.tags_json,r.updated_at,r.id]);
+  const hash=r.scene_json;
+  const now=dbNow();
+  if(makeSnapshot && hash!==dbLastSnapshotHash && now-dbLastSnapshotAt>120000) { createSnapshot(reason); dbLastSnapshotHash=hash; dbLastSnapshotAt=now; }
+  await persistSqliteFile();
+}
+function createSnapshot(reason='manual') {
+  if(!state.drawingId) return;
+  dbRun('INSERT INTO snapshots(drawing_id,scene_json,reason,created_at) VALUES(?,?,?,?)',[state.drawingId,JSON.stringify(sceneState()),reason,dbNow()]);
+  const extra=dbRows('SELECT id FROM snapshots WHERE drawing_id=? ORDER BY created_at DESC LIMIT -1 OFFSET 50',[state.drawingId]);
+  for(const x of extra) dbRun('DELETE FROM snapshots WHERE id=?',[x.id]);
+}
 function persist() {
   clearTimeout(persistTimer);
-  persistTimer = setTimeout(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sceneState())); }
-    catch (err) { console.warn('Could not save to localStorage', err); }
-  }, 250);
+  persistTimer=setTimeout(()=>{ if(sqlDb&&state.drawingId) flushCurrentDrawing(true,'autosave'); else persistFallback(); },900);
 }
-function loadLocal() {
-  try {
-    const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (!d) return;
-    state.elements = importElements(d.elements || []);
-    Object.assign(state.style, d.style || {});
-    if (d.view) state.view = d.view;
-    state.grid = !!d.grid;
-    state.smartGuides = d.smartGuides ?? true;
-    setTheme(d.theme || 'light');
-  } catch (err) { console.warn(err); }
-}
+function persistFallback(){ try { localStorage.setItem(STORAGE_KEY,JSON.stringify(sceneState())); } catch(e){ console.warn(e); } }
+function loadLocalFallback(){ try { const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); if(d) loadSceneState(d); } catch(e){console.warn(e);} }
+function loadLocal(){ /* v6 boot uses initStorage(); retained for compatibility */ }
 
-// Image files live in IndexedDB (too big for localStorage)
+// Image data is persisted as SQLite rows. Existing IndexedDB assets are migrated on startup when possible.
 const idb = (() => {
   let p;
-  const open = () => (p ??= new Promise((res, rej) => {
-    const r = indexedDB.open('sketchboard', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('files');
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  }));
+  const open=()=> (p??=new Promise((res,rej)=>{const r=indexedDB.open('sketchboard',1); r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('files'))r.result.createObjectStore('files')}; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error)}));
   return {
-    async put(id, v) { try { (await open()).transaction('files', 'readwrite').objectStore('files').put(v, id); } catch (e) { console.warn(e); } },
-    async all() {
-      try {
-        const db = await open();
-        return await new Promise((res) => {
-          const out = {}, req = db.transaction('files').objectStore('files').openCursor();
-          req.onsuccess = () => { const c = req.result; if (c) { out[c.key] = c.value; c.continue(); } else res(out); };
-          req.onerror = () => res(out);
-        });
-      } catch { return {}; }
-    },
+    async put(id,v){ if(sqlDb&&v?.dataURL){ dbRun('INSERT OR REPLACE INTO assets(id,mime_type,data_url,created_at) VALUES(?,?,?,?)',[id,v.mimeType||'',v.dataURL,v.created||dbNow()]); persistSqliteFile(); } else try{(await open()).transaction('files','readwrite').objectStore('files').put(v,id)}catch(e){console.warn(e)} },
+    async all(){ const out={}; if(sqlDb){ for(const r of dbRows('SELECT * FROM assets')) out[r.id]={id:r.id,mimeType:r.mime_type,dataURL:r.data_url,created:r.created_at}; return out; } try{const db=await open();return await new Promise(res=>{const req=db.transaction('files').objectStore('files').openCursor();req.onsuccess=()=>{const c=req.result;if(c){out[c.key]=c.value;c.continue()}else res(out)};req.onerror=()=>res(out)})}catch{return out} }
   };
 })();
+async function loadAssetsFromDb(){ Object.assign(state.files,await idb.all()); }
 function addFiles(files) {
   for (const [id, f] of Object.entries(files || {})) {
     if (!f || !f.dataURL || state.files[id]) continue;
@@ -2542,7 +2720,14 @@ function duplicateSelected(offset = 10) {
 /* ============================================================
    Shape library
    ============================================================ */
+function upsertLibraryRow(item) {
+  if(!sqlDb) return;
+  const now=dbNow();
+  dbRun('INSERT OR REPLACE INTO library_items(id,name,category,item_json,created_at,updated_at,usage_count,is_favorite) VALUES(?,?,?,?,?,?,COALESCE((SELECT usage_count FROM library_items WHERE id=?),0),COALESCE((SELECT is_favorite FROM library_items WHERE id=?),0))',
+    [item.id||dbId('lib'),item.name||'',item.category||'',JSON.stringify(item,(k,v)=>(k[0]==='_'?undefined:v)),item.created||now,now,item.id,item.id]);
+}
 function saveLibrary() {
+  if(sqlDb){ sqlDb.run('DELETE FROM library_items'); for(const item of state.library) upsertLibraryRow(item); persistSqliteFile(); return; }
   try { localStorage.setItem(LIB_KEY, JSON.stringify(state.library, (k, v) => (k[0] === '_' ? undefined : v))); }
   catch { toast('Library is too large to save locally'); }
 }
@@ -2577,12 +2762,19 @@ function defaultLibrary() {
   }
   return items;
 }
+function loadLibraryFallback() {
+  try { const raw=localStorage.getItem(LIB_KEY); state.library=raw?JSON.parse(raw):defaultLibrary(); }
+  catch { state.library=defaultLibrary(); }
+  for(const item of state.library){addFiles(item.files);item.elements=importElements(item.elements);}
+}
 function loadLibrary() {
-  try {
-    const raw = localStorage.getItem(LIB_KEY);
-    state.library = raw ? JSON.parse(raw) : defaultLibrary();
-    for (const item of state.library) { addFiles(item.files); item.elements = importElements(item.elements); }
-  } catch { state.library = defaultLibrary(); }
+  if(!sqlDb){ loadLibraryFallback(); return; }
+  try{
+    const rows=dbRows('SELECT item_json FROM library_items ORDER BY is_favorite DESC, updated_at DESC');
+    state.library=rows.map(r=>JSON.parse(r.item_json));
+    if(!state.library.length){ state.library=defaultLibrary(); saveLibrary(); }
+    for(const item of state.library){addFiles(item.files);item.elements=importElements(item.elements);}
+  }catch(e){console.warn(e);state.library=defaultLibrary();}
 }
 function renderLibrary() {
   const box = $('#libItems');
@@ -3023,6 +3215,38 @@ function toggleLibrary(force) {
   if (open) renderLibrary();
 }
 
+
+/* ============================================================
+   Sketchboard 6 workspace UI
+   ============================================================ */
+let wsTab='drawings';
+const fmtDate=(n)=>new Date(+n).toLocaleString();
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openWorkspace(tab='drawings'){ wsTab=tab; $('#workspaceModal').classList.add('open'); renderWorkspace(); }
+function renderWorkspace(){
+  if(!sqlDb){ $('#workspaceBody').innerHTML='<div class="ws-empty">SQLite is unavailable. Sketchboard is using fallback browser storage.</div>'; return; }
+  document.querySelectorAll('[data-wstab]').forEach(b=>b.classList.toggle('active',b.dataset.wstab===wsTab));
+  const q=($('#wsSearch').value||'').trim().toLowerCase();
+  const body=$('#workspaceBody');
+  if(wsTab==='drawings'){
+    let rows=dbRows('SELECT d.*,p.name project_name FROM drawings d LEFT JOIN projects p ON p.id=d.project_id WHERE d.is_archived=0 ORDER BY d.is_favorite DESC,d.updated_at DESC');
+    if(q) rows=rows.filter(r=>(r.title+' '+r.text_content+' '+r.tags_json+' '+(r.project_name||'')).toLowerCase().includes(q));
+    body.innerHTML=rows.length?`<div class="ws-grid">${rows.map(r=>{let tags=[];try{tags=JSON.parse(r.tags_json||'[]')}catch{}return `<article class="ws-card" data-open-drawing="${r.id}"><button class="tool star" data-star-drawing="${r.id}" title="Favorite"><i data-lucide="star" ${r.is_favorite?'fill="currentColor"':''}></i></button><h3>${esc(r.title)}</h3><p>${r.project_name?esc(r.project_name)+' · ':''}${fmtDate(r.updated_at)}</p><p>${esc((r.text_content||'').slice(0,90))||'No text yet'}</p><div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></article>`}).join('')}</div>`:'<div class="ws-empty">No drawings found. Create a new drawing to get started.</div>';
+  } else if(wsTab==='projects'){
+    const ps=dbRows('SELECT p.*,COUNT(d.id) count FROM projects p LEFT JOIN drawings d ON d.project_id=p.id AND d.is_archived=0 GROUP BY p.id ORDER BY p.updated_at DESC');
+    body.innerHTML=`<div class="ws-form"><label>New project</label><input id="newProjectName" placeholder="e.g. ServiceNow architecture" /></div><div class="ws-actions"><button class="btn" data-ws-create-project><i data-lucide="folder-plus"></i>Create project</button></div><div style="margin-top:18px">${ps.length?ps.map(p=>`<div class="ws-row"><i data-lucide="folder"></i><div class="grow"><strong>${esc(p.name)}</strong><small>${p.count} drawing(s)</small></div><button class="btn secondary" data-project-open="${p.id}">View</button></div>`).join(''):'<div class="ws-empty">No projects yet.</div>'}</div>`;
+  } else if(wsTab==='history'){
+    const rows=state.drawingId?dbRows('SELECT * FROM snapshots WHERE drawing_id=? ORDER BY created_at DESC',[state.drawingId]):[];
+    body.innerHTML=`<div class="ws-actions"><button class="btn" data-action="snapshotNow"><i data-lucide="camera"></i>Create snapshot</button></div>${rows.length?rows.map(r=>`<div class="ws-row"><i data-lucide="history"></i><div class="grow"><strong>${fmtDate(r.created_at)}</strong><small>${esc(r.reason||'snapshot')}</small></div><button class="btn secondary" data-restore-snapshot="${r.id}">Restore</button><button class="tool" data-delete-snapshot="${r.id}"><i data-lucide="trash-2"></i></button></div>`).join(''):'<div class="ws-empty">No snapshots yet. Autosave keeps up to 50 recovery points and creates them at most every 2 minutes while the drawing changes.</div>'}`;
+  } else {
+    const count=dbOne('SELECT COUNT(*) n FROM drawings')?.n||0, libs=dbOne('SELECT COUNT(*) n FROM library_items')?.n||0, assets=dbOne('SELECT COUNT(*) n FROM assets')?.n||0;
+    body.innerHTML=`<div class="ws-form"><label>Database</label><div>${count} drawing(s), ${libs} library item(s), ${assets} asset(s)</div><label>Storage</label><div>SQLite WASM persisted in this browser. Export a backup before clearing site data.</div></div><div class="ws-actions"><button class="btn" data-action="backupDb"><i data-lucide="download"></i>Export backup</button><button class="btn secondary" data-action="restoreDb"><i data-lucide="upload"></i>Restore backup</button><button class="btn secondary" data-action="renameDrawing"><i data-lucide="pencil"></i>Rename current</button><button class="btn secondary" data-ws-metadata><i data-lucide="tags"></i>Project & tags</button><button class="btn danger" data-action="archiveDrawing"><i data-lucide="archive"></i>Archive current</button></div>`;
+  }
+  refreshIcons();
+}
+async function restoreSnapshot(id){const r=dbOne('SELECT scene_json FROM snapshots WHERE id=?',[id]);if(!r)return;if(!confirm('Restore this snapshot? The current drawing will be saved first.'))return;createSnapshot('before restore');loadSceneState(JSON.parse(r.scene_json));commit();await flushCurrentDrawing(false);renderWorkspace();toast('Snapshot restored');}
+async function exportDbBackup(){await flushCurrentDrawing(false);const data={type:'sketchboard-backup',version:6,exportedAt:dbNow(),database:bytesToB64(sqlDb.export())};download(`sketchboard-backup-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(data),'application/json');}
+async function importDbBackup(file){try{const d=JSON.parse(await file.text());if(d.type!=='sketchboard-backup'||!d.database)throw Error('Not a Sketchboard backup');if(!confirm('Replace the local Sketchboard database with this backup?'))return;sqlDb.close();sqlDb=new SQL.Database(b64ToBytes(d.database));migrateSchema();await persistSqliteFile();state.files={};await loadAssetsFromDb();const first=dbOne('SELECT id FROM drawings ORDER BY updated_at DESC LIMIT 1');if(first)await openDbDrawing(first.id,false);loadLibrary();renderLibrary();renderWorkspace();toast('Backup restored');}catch(e){toast('Could not restore backup: '+e.message)}}
 /* ============================================================
    Action dispatcher
    ============================================================ */
@@ -3030,6 +3254,15 @@ function runAction(name) {
   $('#menu').classList.remove('open');
   closeContextMenu();
   switch (name) {
+    case 'workspace': openWorkspace('drawings'); break;
+    case 'newDrawing': if(sqlDb) createDbDrawing('Untitled',true).then(()=>{closeModals();toast('New drawing created');}); else { state.elements=[];state.selected.clear();history.stack=[snapshot()];history.index=0;persistFallback();closeModals();requestRender();toast('New fallback canvas created'); } break;
+    case 'snapshots': openWorkspace('history'); break;
+    case 'snapshotNow': createSnapshot('manual'); persistSqliteFile(); renderWorkspace(); toast('Snapshot created'); break;
+    case 'backupDb': exportDbBackup(); break;
+    case 'restoreDb': $('#dbBackupInput').click(); break;
+    case 'renameDrawing': { const n=prompt('Drawing title',state.drawingTitle); if(n&&n.trim()){state.drawingTitle=n.trim();$('#wsTitle').textContent=state.drawingTitle;flushCurrentDrawing(false);renderWorkspace();} break; }
+    case 'archiveDrawing': if(state.drawingId&&confirm('Archive this drawing?')){dbRun('UPDATE drawings SET is_archived=1 WHERE id=?',[state.drawingId]);persistSqliteFile();createDbDrawing('Untitled',true).then(()=>renderWorkspace());} break;
+    case 'createProject': { const n=$('#newProjectName')?.value.trim(); if(n){const id=dbId('project'),now=dbNow();dbRun('INSERT INTO projects(id,name,created_at,updated_at) VALUES(?,?,?,?)',[id,n,now,now]);persistSqliteFile();renderWorkspace();} break; }
     case 'open': $('#fileInput').click(); break;
     case 'save': download('drawing.excalidraw', serializeScene(), 'application/json'); toast('Saved as drawing.excalidraw'); break;
     case 'export': openExport(); break;
@@ -3088,6 +3321,18 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-close]') || e.target.classList.contains('backdrop')) closeModals();
 });
 $('#menuBtn').addEventListener('click', (e) => { e.currentTarget.blur(); $('#menu').classList.toggle('open'); });
+$('#wsSearch').addEventListener('input', renderWorkspace);
+document.querySelector('.ws-tabs').addEventListener('click',(e)=>{const b=e.target.closest('[data-wstab]');if(b){wsTab=b.dataset.wstab;renderWorkspace();}});
+$('#workspaceBody').addEventListener('click',async(e)=>{
+  const star=e.target.closest('[data-star-drawing]'); if(star){e.stopPropagation();const id=star.dataset.starDrawing;dbRun('UPDATE drawings SET is_favorite=1-is_favorite WHERE id=?',[id]);await persistSqliteFile();renderWorkspace();return;}
+  const card=e.target.closest('[data-open-drawing]'); if(card){await openDbDrawing(card.dataset.openDrawing);closeModals();return;}
+  const restore=e.target.closest('[data-restore-snapshot]'); if(restore){await restoreSnapshot(+restore.dataset.restoreSnapshot);return;}
+  const del=e.target.closest('[data-delete-snapshot]'); if(del&&confirm('Delete this snapshot?')){dbRun('DELETE FROM snapshots WHERE id=?',[+del.dataset.deleteSnapshot]);persistSqliteFile();renderWorkspace();return;}
+  const md=e.target.closest('[data-ws-metadata]'); if(md){const ps=dbRows('SELECT id,name FROM projects ORDER BY name');const current=state.tags.join(', ');const tags=prompt('Tags (comma-separated)',current);if(tags!==null)state.tags=[...new Set(tags.split(',').map(x=>x.trim()).filter(Boolean))];const names=ps.map((p,i)=>`${i+1}. ${p.name}`).join('\n');const pick=prompt(`Project number (blank = none)\n${names}`, state.projectId?String(ps.findIndex(p=>p.id===state.projectId)+1):'');state.projectId=pick&&ps[+pick-1]?ps[+pick-1].id:null;await flushCurrentDrawing(false);renderWorkspace();return;}
+  const cp=e.target.closest('[data-ws-create-project]'); if(cp){const n=$('#newProjectName')?.value.trim();if(n){const id=dbId('project'),now=dbNow();dbRun('INSERT INTO projects(id,name,created_at,updated_at) VALUES(?,?,?,?)',[id,n,now,now]);await persistSqliteFile();renderWorkspace();}return;}
+  const pr=e.target.closest('[data-project-open]'); if(pr){wsTab='drawings';$('#wsSearch').value=dbOne('SELECT name FROM projects WHERE id=?',[pr.dataset.projectOpen])?.name||'';renderWorkspace();}
+});
+$('#dbBackupInput').addEventListener('change',async(e)=>{const f=e.target.files[0];if(f)await importDbBackup(f);e.target.value='';});
 $('#shapePicker').addEventListener('click', (e) => { const b = e.target.closest('[data-shape]'); if (b) pickShape(b.dataset.shape); });
 window.addEventListener('pointerdown', (e) => {
   if (!e.target.closest('#ctxMenu')) closeContextMenu();
@@ -3513,7 +3758,8 @@ window.addEventListener('drop', async (e) => {
 });
 window.addEventListener('resize', resize);
 window.addEventListener('beforeunload', () => {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sceneState())); } catch { /* ignore */ }
+  if(sqlDb&&state.drawingId){ try { const r=currentSceneRecord(); dbRun('UPDATE drawings SET title=?,scene_json=?,text_content=?,tags_json=?,updated_at=? WHERE id=?',[r.title,r.scene_json,r.text_content,r.tags_json,r.updated_at,r.id]); localStorage.setItem(DB_KEY,bytesToB64(sqlDb.export())); } catch{} }
+  else persistFallback();
 });
 
 /* ============================================================
@@ -3521,16 +3767,13 @@ window.addEventListener('beforeunload', () => {
    ============================================================ */
 buildToolbar();
 buildShapePicker();
-loadLocal();
 updateMenuStates();
-loadLibrary();
-cleanup(); syncDerived();
 history.stack = [snapshot()]; history.index = 0;
 setTool('selection');
 updateFooter();
 refreshIcons();
 resize();
-idb.all().then((files) => { for (const [id, f] of Object.entries(files)) if (!state.files[id]) state.files[id] = f; requestRender(); });
+initStorage();
 Promise.allSettled([document.fonts.load('20px Virgil'), document.fonts.load('20px Caveat'), document.fonts.load('600 14px Nunito')]).then(() => {
   const refresh = (els) => els.forEach((el) => { if (el.type === 'text') { if (el.containerId) delete el._wk; else measureText(el); bump(el); } });
   refresh(state.elements);
