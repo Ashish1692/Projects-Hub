@@ -1,0 +1,15 @@
+/* Offline font set for SketchFlow. Indie Flower supplies the hand-drawn families when their original CDN fonts are unavailable. */
+@font-face{font-family:'Virgil';src:url('./caveat.woff2') format('woff2');font-display:swap;font-weight:400 700}
+@font-face{font-family:'Caveat';src:url('./caveat.woff2') format('woff2');font-display:swap;font-weight:400 700}
+@font-face{font-family:'Kalam';src:url('./indie-flower.woff2') format('woff2');font-display:swap;font-weight:400 700}
+@font-face{font-family:'Patrick Hand';src:url('./indie-flower.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Indie Flower';src:url('./indie-flower.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Architects Daughter';src:url('./indie-flower.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Gochi Hand';src:url('./indie-flower.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Shadows Into Light';src:url('./indie-flower.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Gloria Hallelujah';src:url('./indie-flower.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Permanent Marker';src:url('./permanent-marker.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Comic Neue';src:url('./indie-flower.woff2') format('woff2');font-display:swap;font-weight:400 700}
+@font-face{font-family:'Nanum Pen Script';src:url('./indie-flower.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Reenie Beanie';src:url('./indie-flower.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Nunito';src:url('./nunito.woff2') format('woff2');font-display:swap;font-weight:300 800}

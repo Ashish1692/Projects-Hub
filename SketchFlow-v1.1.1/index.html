@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>SketchFlow — visual thinking workspace</title>
+  <meta name="description" content="SketchFlow combines a freeform sketchboard with mind maps and structured flows in one local-first workspace.">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236965db'/%3E%3Ccircle cx='20' cy='20' r='7' fill='white'/%3E%3Ccircle cx='44' cy='20' r='5' fill='white'/%3E%3Ccircle cx='44' cy='44' r='5' fill='white'/%3E%3Cpath d='M26 21h12M24 26l16 14' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var theme = 'system';
+      try { theme = localStorage.getItem('sketchflow.theme') || 'system'; } catch (_) {}
+      var dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="css/sketchflow.css?v=1.1.1">
+</head>
+<body>
+  <div id="app" class="app is-booting">
+    <header class="topbar">
+      <button id="brand-button" class="brand" type="button" aria-label="Open workspace manager" title="Workspace manager">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>SketchFlow</span>
+      </button>
+
+      <div class="mode-switch" role="tablist" aria-label="Canvas mode">
+        <button type="button" role="tab" data-mode="sketch" aria-selected="true">
+          <span class="mode-icon" aria-hidden="true">✎</span><span>Sketch</span>
+        </button>
+        <button type="button" role="tab" data-mode="mindflow" aria-selected="false">
+          <span class="mode-icon" aria-hidden="true">⌘</span><span>Mind &amp; Flow</span>
+        </button>
+      </div>
+
+      <label class="document-title-wrap">
+        <span class="sr-only">Document title</span>
+        <input id="document-title" class="document-title" type="text" maxlength="120" value="Untitled" autocomplete="off">
+      </label>
+
+      <div class="top-actions">
+        <button id="new-button" class="icon-button" type="button" title="New document" aria-label="New document">＋</button>
+        <button id="library-button" class="text-button" type="button" aria-haspopup="dialog">Workspaces</button>
+        <button id="data-button" class="save-pill" type="button" aria-haspopup="dialog" title="Storage and database">
+          <span class="save-dot" aria-hidden="true"></span><span id="save-text">Starting…</span>
+        </button>
+        <button id="theme-button" class="icon-button" type="button" title="Change appearance" aria-label="Change appearance">◐</button>
+      </div>
+    </header>
+
+    <main class="workspace" aria-label="Visual workspace">
+      <div id="boot-screen" class="boot-screen" role="status" aria-live="polite">
+        <span class="boot-logo" aria-hidden="true"></span>
+        <strong id="boot-title">Preparing your visual workspace…</strong>
+        <span id="boot-detail">Opening the newest local database copy</span>
+        <div id="boot-recovery" class="boot-recovery" hidden>
+          <button id="retry-startup" class="primary-button" type="button">Retry</button>
+          <button id="startup-without-folder" class="text-button" type="button">Open without folder</button>
+          <button id="switch-mode-recovery" class="text-button" type="button">Switch to Mind &amp; Flow</button>
+          <button id="show-error-details" class="text-button" type="button" aria-expanded="false">Show error details</button>
+          <button id="reset-local-cache" class="text-button danger" type="button">Reset local cache</button>
+        </div>
+        <pre id="boot-error-details" class="boot-error-details" hidden></pre>
+      </div>
+      <iframe id="mode-frame" class="mode-frame" title="SketchFlow canvas" allow="clipboard-read; clipboard-write" hidden></iframe>
+    </main>
+  </div>
+
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="workspace-drawer" class="drawer" aria-label="Workspace manager" aria-hidden="true">
+    <header class="drawer-head">
+      <div><p class="eyebrow">Local library</p><h1>Workspaces</h1></div>
+      <button class="icon-button" data-close-drawer type="button" aria-label="Close">×</button>
+    </header>
+    <div class="drawer-tools">
+      <label class="search-field"><span aria-hidden="true">⌕</span><input id="workspace-search" type="search" placeholder="Search workspaces"></label>
+      <button id="drawer-new" class="primary-button" type="button">New workspace</button>
+    </div>
+    <p class="drawer-note">Every workspace contains one Sketch canvas and one Mind &amp; Flow canvas. Switch modes without leaving the workspace.</p>
+    <div id="workspace-list" class="workspace-list"></div>
+  </aside>
+
+  <dialog id="new-dialog" class="modal small-modal">
+    <form method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">Create</p><h2>Start a workspace</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label class="field"><span>Name</span><input id="new-title" type="text" maxlength="120" value="Untitled sketch" required></label>
+      <fieldset class="mode-cards">
+        <legend>Start in</legend>
+        <label><input type="radio" name="new-mode" value="sketch" checked><span><b>Sketch</b><small>Open the freeform canvas first. Mind &amp; Flow is already included.</small></span></label>
+        <label><input type="radio" name="new-mode" value="mindflow"><span><b>Mind &amp; Flow</b><small>Open the structured canvas first. Sketch is already included.</small></span></label>
+      </fieldset>
+      <div class="modal-actions"><button class="text-button" value="cancel">Cancel</button><button id="create-workspace" class="primary-button" value="default">Create workspace</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="data-dialog" class="modal data-modal">
+    <div class="modal-head">
+      <div><p class="eyebrow">Local-first database</p><h2>Storage &amp; recovery</h2></div>
+      <button id="close-data" class="icon-button" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="storage-summary" class="storage-summary"></div>
+    <section class="data-section">
+      <div><h3>Working folder</h3><p>Save <code>sketchflow.sqlite</code>, <code>db.js</code> and dated backups beside the app. Chrome or Edge is required for folder sync.</p></div>
+      <div class="button-row"><button id="choose-folder" class="primary-button" type="button">Choose folder</button><button id="reconnect-folder" class="text-button" type="button">Reconnect</button><button id="forget-folder" class="text-button danger" type="button">Disconnect</button></div>
+    </section>
+    <section class="data-section">
+      <div><h3>Backup &amp; transfer</h3><p>Export a portable SQLite file, restore an import, or make a point-in-time backup.</p></div>
+      <div class="button-row"><button id="save-now" class="text-button" type="button">Save now</button><button id="make-backup" class="text-button" type="button">Create backup</button><button id="export-db" class="text-button" type="button">Export SQLite</button><label class="text-button file-button">Import SQLite<input id="import-db" type="file" accept=".sqlite,.db,.js" hidden></label><button id="undo-import" class="text-button" type="button">Undo last replace</button></div>
+    </section>
+    <section class="data-section stacked">
+      <div><h3>Database contents</h3><p id="database-detail">Loading schema…</p></div>
+      <div id="backup-list" class="backup-list"></div>
+    </section>
+  </dialog>
+
+  <dialog id="save-error-dialog" class="modal small-modal">
+    <div class="modal-head">
+      <div><p class="eyebrow">Canvas remains open</p><h2>SketchFlow could not save this change</h2></div>
+      <button id="close-save-error" class="icon-button" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="save-error-body">
+      <p id="save-error-message">Your canvas is still open in memory. Export it before closing this tab.</p>
+      <p id="save-error-detail" class="muted"></p>
+      <div class="button-row">
+        <button id="download-unsaved-sketch" class="primary-button" type="button">Download current Sketch</button>
+        <button id="keep-working" class="text-button" type="button">Keep working</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- db.js is loaded dynamically with a timeout by store.js. This keeps a missing,
+       large or malformed optional snapshot from blocking the page parser. -->
+  <script>
+    /* Independent shell watchdog: remains active even if app.js fails while opening an iframe. */
+    window.__SKETCHFLOW_ERRORS = [];
+    window.__sketchflowEmergencyRecovery = function (message) {
+      var boot = document.getElementById('boot-screen');
+      if (!boot || boot.hidden) return;
+      boot.classList.add('has-error');
+      document.getElementById('boot-title').textContent = 'The editor did not respond';
+      document.getElementById('boot-detail').textContent = message || 'The editor did not finish loading. No data was deleted.';
+      document.getElementById('boot-recovery').hidden = false;
+      var selected = document.querySelector('.mode-switch [aria-selected="true"]');
+      var switcher = document.getElementById('switch-mode-recovery');
+      var target = selected && selected.dataset.mode === 'mindflow' ? 'sketch' : 'mindflow';
+      switcher.dataset.targetMode = target;
+      switcher.textContent = target === 'mindflow' ? 'Switch to Mind & Flow' : 'Switch to Sketch';
+    };
+    setInterval(function () {
+      var boot = document.getElementById('boot-screen');
+      if (!boot || boot.hidden || boot.dataset.phase !== 'editor') return;
+      var started = Number(boot.dataset.startedAt || 0);
+      if (started && Date.now() - started > 15000) window.__sketchflowEmergencyRecovery('The editor iframe did not report ready within 15 seconds.');
+    }, 1000);
+  </script>
+  <script src="js/store.js?v=1.1.1"></script>
+  <script src="js/model.js?v=1.1.1"></script>
+  <script src="js/app.js?v=1.1.1"></script>
+</body>
+</html>

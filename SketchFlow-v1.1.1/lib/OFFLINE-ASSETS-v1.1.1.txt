@@ -1,0 +1,18 @@
+SketchFlow v1.1.1 offline libraries
+
+Database engines
+- sql-wasm.js + sql-wasm.wasm: preferred when served over HTTP.
+- sql-asm-memory-growth.js: fully local fallback used by file://, where browsers normally block WASM fetches.
+
+Sketch mode
+- rough.js: isolated classic-script Rough.js browser bundle.
+- perfect-freehand.js: local pressure-sensitive outline API compatible with Sketchboard's getStroke use.
+- lucide.js: local Lucide-compatible renderer containing the icons used by Sketchboard.
+- fonts/sketch-fonts.css and WOFF2 assets: local Caveat/Virgil-compatible, Indie Flower, Permanent Marker and Nunito fonts.
+
+Mind & Flow mode
+- fonts/mindflow-fonts.css and WOFF2 assets: local Inter and Roboto Mono fonts.
+
+The editor loads these local files first. Its HTML includes CDN fallbacks only for a damaged/incomplete installation in which a local vendor file is missing. A normal installation requires no CDN access.
+
+See ../THIRD_PARTY_NOTICES.md for licenses and attributions.
