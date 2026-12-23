@@ -1,0 +1,121 @@
+@font-face{font-family:Inter;src:url(inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(inter-latin-700-normal.woff2)}
+body,header,aside{font-family:Inter,Arial,sans-serif}
+article{font-family:Arial,sans-serif}
+#bar{overflow-x:auto;justify-content:safe center;scrollbar-width:thin;height:44px}
+#bar button{min-width:auto;letter-spacing:0;line-height:1.4;text-transform:none}
+#bar #modes{gap:0;background:#f1f5f8;border-radius:9px}
+#bar #modes button{border:0;padding:8px}
+#bar #modes .Mui-selected{background:#08756e;color:white}
+#defaultNotice{text-align:center;padding:4px;background:#fff3d6;color:#714300;font-size:13px}
+.styleTarget{position:relative}
+article .styleTarget>.pencil{position:absolute;right:0;top:0;color:#497381;background:#f0f6fa;border:1px solid #d9e6ee;width:24px;height:24px;padding:3px;border-radius:6px;cursor:pointer}
+article .styleTarget>.pencil:hover,article .styleTarget>.pencil:focus{background:#08756e;color:white}
+.edit section>h2{padding-right:28px}
+.edit .grid>div:not(.matrix) .box,.edit #cover [contenteditable]{padding-right:28px}
+.edit .notice{padding-right:28px}
+.edit .matrix>.pencil{position:sticky;float:right;right:0;margin-top:4px}
+.edit .matrix table{clear:both}
+.edit .matrix .headerCase{float:left;padding:7px;font-size:12px;color:#176561}
+.build .styleTarget{padding-right:28px}
+.build section.styleTarget{padding-right:32px}
+.build .block.styleTarget{padding-right:32px}
+.matrix th{position:relative}
+.grip{position:absolute;touch-action:none;user-select:none;background:#c2d4dc;border:2px solid white;border-radius:4px}
+.grip:hover,.grip:active{background:#08756e}
+.horizontal{right:-1px;top:3px;bottom:3px;width:8px;cursor:col-resize}
+.vertical{bottom:-1px;left:2px;right:2px;height:8px;cursor:row-resize}
+.bandTools{display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.bandTools button{padding:6px}
+.bandTools input[type=color]{width:28px;padding:2px;min-height:28px;height:28px}
+.bandText{padding:10px;min-height:52px;overflow-wrap:anywhere;border:1px solid #ccdce5;border-radius:6px;margin:5px 0 10px}
+article img[height]{height:auto;object-fit:fill}
+@media screen and (max-width:1400px){#bar button{font-size:12px;padding-inline:5px}#bar button span:has(svg){display:none}}
+@media screen and (max-width:750px){#bar{height:40px}#bar #modes button{padding:6px}#bar button{font-size:11px}}
+#cover small.styleTarget{display:inline-block;padding-right:32px;min-height:24px}
+#cover .styleTarget>.pencil{z-index:1}
+.build section>.row:has(>button){flex-wrap:wrap;margin-top:12px}
+.build section>.row:has(>button)>button{color:var(--teal)}
+.build .block>div:has(>button){margin-left:auto}
+.edit .matrix>.pencil{top:0;margin:1px}
+.edit .matrix .headerCase{margin-bottom:4px}
+.edit .box:focus,.bandText:focus{outline:2px solid #39a89e}
+#tools button[title$="indent"]{font-size:18px;line-height:16px}
+@media(max-width:700px){#defaultNotice{font-size:11px}#defaultNotice button{padding:5px}}
+@media screen and (max-width:850px){
+ header #bar button:not(#menu){font-size:11px;padding:6px 5px}
+ header #tools button[title$="indent"]:not(#menu){font-size:17px}
+ #bar #modes{flex-shrink:0}
+ header #bar{padding:0;height:auto;min-height:38px;flex-wrap:wrap;overflow:visible}
+}
+@media screen and (max-width:510px){
+ header #bar #modes{flex:1 0 100%;justify-content:center}
+ header #bar #modes button{flex:1;padding:5px 6px}
+ header #bar{gap:2px}
+ header #bar #split,header #bar #bands{padding:4px 9px}
+ header #bar .MuiFormControlLabel-root{margin-inline:6px}
+ header #tools{min-height:34px;padding-block:1px}
+}
+/* Scrolling stays enabled for touch, keyboard and mouse. */
+*{scrollbar-width:none!important}
+*::-webkit-scrollbar{display:none!important;width:0;height:0}
+#status{cursor:pointer}
+#bar button{flex-shrink:0}
+#bar #saveTemplate{background:#e6f4f2;color:#096960}
+dialog:has(.library){width:min(1190px,96vw);max-height:90dvh;padding:26px;background:#f7f9fc}
+dialog:has(#dbPanel){width:min(850px,96vw)}
+.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 18px}
+.actions input{flex:1;min-width:180px}
+.actions button:not(.primary),.dbAction{background:white;border:1px solid #d6e1ea}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.card{position:relative}
+.card>button:first-child{width:100%;height:100%;min-height:134px;background:white;border:1px solid #dce4ec;display:flex;align-items:start;text-align:left;flex-direction:column;padding:16px;white-space:normal;overflow-wrap:anywhere;box-shadow:0 2px 4px #192c4205;border-radius:12px}
+.card svg{color:#087e78}
+.card b{line-height:1.35}
+.card span{font-size:12px;color:#617388;margin-top:auto}
+.card>button:first-child:hover,.card>button:first-child:focus-visible,.dbAction:hover{border-color:#138a83;box-shadow:0 3px 8px #0e6b6814;background:#f2fffb}
+.card .remove{position:absolute;top:6px;right:6px}
+.card .remove:hover svg{color:#b0241a}
+.library h3{font-size:15px;margin:22px 0 12px}
+.keep{display:flex;gap:8px;align-items:center;line-height:1.5}
+.keep input{width:auto;min-height:auto;accent-color:#087e78}
+#templateForm .row{margin-top:16px;justify-content:flex-end}
+dialog .error{color:#a12a37;font-size:13px}
+#dbBody{line-height:1.55}
+#dbBody>*:is(select,button){margin:5px;white-space:normal;overflow-wrap:anywhere}
+#dbBody textarea{display:block;width:100%;min-height:105px;padding:10px;font:14px monospace}
+.results{overflow:auto;max-height:44vh}
+.results table{table-layout:auto;min-width:100%}
+.results td{min-width:74px;max-width:300px;overflow-wrap:anywhere}
+article section.styleTarget>h2{padding-right:60px;min-height:25px}
+article .styleTarget>.headingPen{right:28px;color:#315992}
+article .styleTarget>.labelPen{right:28px;color:#315992}
+article .styleTarget>.valuePen{top:29px;color:#06695e}
+.edit .grid>div:has(>.labelPen) .label{padding-right:54px;min-height:21px;overflow-wrap:anywhere}
+.edit .grid>div:has(>.labelPen) .Field{padding-right:28px}
+.build .block.styleTarget:has(.labelPen){padding-right:58px;min-height:67px}
+.build section.styleTarget{padding-right:58px}
+.edit td.styleTarget{padding-right:22px;overflow-wrap:anywhere}
+article td.styleTarget>.cellPen{width:18px;height:18px;top:2px;right:2px;padding:1px;opacity:.45;background:#fff}
+article td.styleTarget:hover>.cellPen,article td.styleTarget:focus-within>.cellPen,article td.styleTarget>.cellPen:focus{opacity:1}
+article .sectionBody{margin-bottom:10px;overflow-wrap:anywhere}
+article .grid.customGrid,.client.preview .grid.customGrid,.intro .grid.customGrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:start}
+article .grid.customGrid>[data-span]{grid-column:span 12;min-width:0;margin:0;overflow-wrap:anywhere}
+article .grid.customGrid>[data-span="6"]{grid-column:span 6}
+article .grid.customGrid>[data-span="4"]{grid-column:span 4}
+article .grid.customGrid>[data-span="3"]{grid-column:span 3}
+article .grid.customGrid>[data-span="9"]{grid-column:span 9}
+article .grid.customGrid>[data-span="8"]{grid-column:span 8}
+.edit .grid.customGrid .hrow,.edit .grid.customGrid .notice,.edit .grid.customGrid .listtools{flex-wrap:wrap}
+.edit .grid.customGrid .hrow>div{flex-basis:100%}
+.edit .grid.customGrid select{max-width:100%}
+@media screen and (max-width:950px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:660px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}article .grid.customGrid>[data-span]{grid-column:span 12!important}dialog:has(.library){padding:15px}.actions input{flex-basis:100%}}
+@media print{article.preview .grid.customGrid>[data-span]{width:100%!important}}
+article .grid.customGrid>[data-span="6"][data-start-row]{grid-column:1 / span 6}
+@media screen and (max-width:660px){article .grid.customGrid>[data-span][data-start-row]{grid-column:span 12!important}}
+@media screen and (min-width:851px) and (max-width:1370px){
+ header #bar{height:auto;min-height:38px;flex-wrap:wrap;overflow:visible}
+ header #bar #modes button,header #bar button{padding-inline:5px;font-size:12px}
+}

@@ -1,0 +1,18 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Devshop Studio v5.2</title>
+<link rel=icon type="image/svg+xml" href="favicon.svg"><link rel=stylesheet href=style.css><link rel=stylesheet href=workspace.css><link rel=stylesheet href=v5.css><link rel=stylesheet href=builder.css>
+<aside><div class=brand><svg width="32" height="34" viewBox="0 0 32 34"><path fill="#55dfcc" d="M0 1h18l13 15-13 16H0l13-16z"/><path fill="#119e9e" d="M0 32l13-16h18L18 32z"/><path fill="white" d="M0 9l7 7-7 8z"/></svg>Devshop <span>Studio</span></div>
+<div class=pad><small>TEMPLATE</small><button id=template onclick="gallery()"></button></div>
+<div class=pad style="padding-bottom:8px;border-top:1px solid #ffffff19"><small>DOCUMENT OUTLINE <span id=count></span></small></div>
+<nav></nav><div class=pad><button id=add onclick="addSection()">＋ Add section</button></div></aside>
+<main>
+<header>
+<div class=identity><button id=menu title="Toggle outline" onclick="document.body.classList.toggle('toggle')"></button>
+<div><input id=filename aria-label="Document name" onchange="doc.name=this.value.trim()||doc.name;save();this.value=doc.name"><span onclick="dataPanel()" id=status></span></div></div>
+<div id=center><div id=bar></div><div id=tools></div></div>
+<div id=rightControls><div class=row><button id=fresh onclick="gallery()">New</button><button id=load onclick="pick.click()">Import</button><button class=primary id=export onclick="exportsDialog()">Export</button></div>
+<div class=row><div id=themes></div><div id=zoom></div></div></div>
+</header>
+<div id=panes><div id=scroll><article></article></div><div id=live aria-label="Live preview"><article id=rightPage></article></div></div>
+</main>
+<div id=palette hidden></div><dialog></dialog><input type=file id=pick accept=".json" hidden><input type=file id=photo accept="image/png,image/jpeg,image/webp" hidden><div id=toast hidden></div>
+<script src=icons.js></script><script src=templates.js></script><script src=story.js></script><script src=word.js></script><script src=elements.js></script><script src=design.js></script><script src=workspace.js></script><script src=features.js></script><script src=material.js></script><script src=sql-wasm.js></script><script src=engine.js></script><script src=devshop.db.js></script><script src=localdb.js></script><script src=library.js></script><script src=layout.js></script><script src=builder.js></script><script src=app.js></script><script src=export.js></script></html>
